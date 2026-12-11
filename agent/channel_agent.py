@@ -86,7 +86,50 @@ def plan(obs):
     return actions
 
 
-def verify_and_log(obs, actions):
+def act(obs):
+    if len(obs["scheduled"]) >= 4:
+        return "Queue full (>=4 scheduled); no upload needed."
+    import subprocess, sys
+    sys.path.insert(0, "/home/user/channelops/render")
+    sys.path.insert(0, "render")
+    sys.path.insert(0, "youtube_api")
+    try:
+        import render_pip as RP
+        import yt_schedule
+    except Exception as e:
+        return f"Render/upload modules not available in this runner ({e})."
+
+    s = {
+        "id": "SH-AUTO",
+        "ep": 60,
+        "title": "Why Britain's Power Grid Fears Half-Time",
+        "series": "GRID MATH",
+        "color": ("#FF7300", "#12121A"),
+        "beats": [
+            {"vo": "Britain's power grid literally fears football half-time.", "ost": "HALF-TIME PANIC?!", "kind": "hook"},
+            {"vo": "The second the whistle blows, millions of people turn on electric kettles at the exact same time,", "ost": "MILLIONS OF KETTLES", "kind": "fact"},
+            {"vo": "creating a sudden multi-gigawatt spike called TV pickup.", "ost": "TV PICKUP SPIKE", "kind": "fact"},
+            {"vo": "Engineers have to fire up hydro plants and buy French power in seconds,", "ost": "FRENCH POWER IN 3S", "kind": "fact"},
+            {"vo": "and that's the exact reason why...", "ost": "THE REAL MATH", "kind": "cta"},
+        ],
+    }
+    full_vo = " ".join(b["vo"] for b in s["beats"])
+    raw, aud, vid = "audio/SH-AUTO_raw.mp3", "audio/SH-AUTO.mp3", "videos/SH-AUTO.mp4"
+    os.makedirs("audio", exist_ok=True)
+    os.makedirs("videos", exist_ok=True)
+    subprocess.run(["edge-tts", "--voice", "en-US-AndrewNeural", "--text", full_vo, "--write-media", raw], check=True)
+    subprocess.run(["ffmpeg", "-y", "-i", raw, "-filter:a", "atempo=1.18", "-b:a", "192k", aud], check=True)
+    RP.render(s)
+    pub_at = (datetime.now(timezone.utc) + timedelta(hours=12)).strftime("%Y-%m-%dT%H:00:00Z")
+    body = {
+        "snippet": {"title": f"{s['title']} #Shorts", "description": f"{s['title']}\n\n#Shorts #PipExplains", "tags": ["Pip Explains", "Shorts"], "categoryId": "28"},
+        "status": {"privacyStatus": "private", "publishAt": pub_at, "selfDeclaredMadeForKids": False},
+    }
+    res = yt_schedule.yt_upload(vid, body, ["snippet", "status"])
+    return f"Uploaded {res.get('id')} scheduled for {pub_at}"
+
+
+def verify_and_log(obs, actions, act_result):
     os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%SZ")
     entry = (
@@ -94,6 +137,7 @@ def verify_and_log(obs, actions):
         f"- **Observe:** {obs['views']:,} views | {obs['subscribers']} subs | {obs['videos']} videos | "
         f"AVD {obs['avd_sec']:.1f}s | AVP {obs['avp_pct']:.1f}% | Scheduled: {len(obs['scheduled'])}\n"
         f"- **Plan:** " + " ; ".join(actions) + "\n"
+        f"- **Act:** {act_result}\n"
     )
     with open(LOG_FILE, "a") as f:
         f.write(entry)
@@ -104,7 +148,8 @@ def main():
     tok = refresh_token()
     obs = observe(tok)
     actions = plan(obs)
-    verify_and_log(obs, actions)
+    act_result = act(obs)
+    verify_and_log(obs, actions, act_result)
 
 
 if __name__ == "__main__":
