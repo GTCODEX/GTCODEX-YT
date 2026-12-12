@@ -197,6 +197,10 @@ def main():
     mem = score_history(tok)
     actions = plan(obs)
     actions.append(f"Self-learning target_sec={mem['recommended_target_sec']}s (100%+ AVP winners: {len(mem['winners_100plus_avp'])})")
+    if mem["winners_100plus_avp"]:
+        actions.append(f"WINNER DETECTED ({mem['winners_100plus_avp'][0]['video_id']}): make 3 follow-up Shorts on this exact angle + link Related Video to 6fngeAqkEwA / HyZFCP0BBDc.")
+    else:
+        actions.append("Hook rule: frame-1 shocking number/contradiction + pin curiosity comment + link Related Video to 6fngeAqkEwA / HyZFCP0BBDc.")
     act_result = act(obs)
     verify_and_log(obs, actions, act_result)
 
