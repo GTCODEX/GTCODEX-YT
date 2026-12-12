@@ -145,6 +145,27 @@ def verify_and_log(obs, actions, act_result):
     print(entry.strip())
 
 
+def research_viral(tok):
+    since = (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    q = urllib.parse.quote("why economics OR tech OR gaming explained #shorts")
+    sr = yt_get(
+        f"https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDuration=short"
+        f"&order=viewCount&publishedAfter={since}&maxResults=5&q={q}",
+        tok,
+    )
+    vids = [it["id"]["videoId"] for it in sr.get("items", []) if it.get("id", {}).get("videoId")]
+    trends = []
+    if vids:
+        vd = yt_get(f"https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id={','.join(vids)}", tok)
+        for v in vd.get("items", []):
+            trends.append({
+                "id": v["id"],
+                "title": v["snippet"]["title"],
+                "views": int(v["statistics"].get("viewCount", 0)),
+            })
+    return sorted(trends, key=lambda x: x["views"], reverse=True)
+
+
 def score_history(tok):
     end_d = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     start_d = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
@@ -162,6 +183,7 @@ def score_history(tok):
         "top_videos": [{"video_id": r[0], "views": int(r[1]), "avd": float(r[2]), "avp": float(r[3])} for r in rows[:5]],
         "winners_100plus_avp": winners,
         "recommended_target_sec": target_sec,
+        "viral_trends": research_viral(tok),
     }
     os.makedirs(os.path.dirname(MEMORY_FILE), exist_ok=True)
     with open(MEMORY_FILE, "w") as f:

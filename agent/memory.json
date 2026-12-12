@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T05:10:14Z",
+  "updated_at": "2026-12-12T08:59:32Z",
   "top_videos": [
     {
       "video_id": "e_DF89huN6E",
@@ -33,5 +33,32 @@
     }
   ],
   "winners_100plus_avp": [],
-  "recommended_target_sec": 15
+  "recommended_target_sec": 15,
+  "viral_trends": [
+    {
+      "id": "nJ0nFq_EKo4",
+      "title": "Mizo Shocking Expose on Zgod Shakes Gaming Community! \ud83d\ude28 #shorts",
+      "views": 611200
+    },
+    {
+      "id": "-ghLX7GnNJ4",
+      "title": "Mizo Explain About zgod \ud83e\udd14 #shorts #trending #esports #jonathan",
+      "views": 463745
+    },
+    {
+      "id": "D1kKFsnq4Dg",
+      "title": "Suzy Says Watch These EVIL Endings \ud83d\udc67  #shorts",
+      "views": 305913
+    },
+    {
+      "id": "N1usM5LqJuw",
+      "title": "My Dad Tore Off My Leg \ud83d\ude28 #shorts",
+      "views": 287676
+    },
+    {
+      "id": "B1ecWgjCzuY",
+      "title": "NEVER build a normal barn for a Pegasus \ud83e\udebd\ud83d\udc34 #shorts",
+      "views": 266012
+    }
+  ]
 }
