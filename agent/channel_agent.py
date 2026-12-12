@@ -117,7 +117,8 @@ def act(obs):
     }
     full_vo = " ".join(b["vo"] for b in s["beats"])
     raw, aud, vid = "audio/SH-AUTO_raw.mp3", "audio/SH-AUTO.mp3", "videos/SH-AUTO.mp4"
-    os.makedirs("audio", exist_ok=True)
+    try:
+        os.makedirs("audio", exist_ok=True)
     os.makedirs("videos", exist_ok=True)
     subprocess.run(["edge-tts", "--voice", "en-US-AndrewNeural", "--text", full_vo, "--write-media", raw], check=True)
     subprocess.run(["ffmpeg", "-y", "-i", raw, "-filter:a", "atempo=1.18", "-b:a", "192k", aud], check=True)
