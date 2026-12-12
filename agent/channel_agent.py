@@ -147,7 +147,7 @@ def verify_and_log(obs, actions, act_result):
 
 def research_viral(tok):
     since = (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    q = urllib.parse.quote("why economics OR tech OR gaming explained #shorts")
+    q = urllib.parse.quote("why AI OR tech OR money explained #shorts")
     sr = yt_get(
         f"https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDuration=short"
         f"&order=viewCount&publishedAfter={since}&maxResults=5&q={q}",
