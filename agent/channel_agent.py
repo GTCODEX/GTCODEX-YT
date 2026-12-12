@@ -189,6 +189,12 @@ def score_history(tok):
             "contradiction_open_loop + 15s_seamless_loop" if avg_avp < 80.0
             else ("rewatch_easter_egg + silence_drop" if avg_avp < 120.0 else "replicate_winning_formula")
         ),
+        "visual_rules": [
+            "0-1s bold visual hook (2-3 word curiosity title + focal number)",
+            "uncluttered center stage with thick-outlined 2D graphics",
+            "1.5-2s micro-movement / pose or board state change",
+            "high-contrast karaoke captions in lower-center safe zone",
+        ],
     }
     os.makedirs(os.path.dirname(MEMORY_FILE), exist_ok=True)
     with open(MEMORY_FILE, "w") as f:
