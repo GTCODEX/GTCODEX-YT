@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, '..', '.secrets'); CLIENT = json.load(open(os.path.join(D, 'youtube_client.json')))
-TMP = '/home/user/.cache/ytq'; os.makedirs(TMP, exist_ok=True)
+TMP = '/tmp/ytq'; os.makedirs(TMP, exist_ok=True)
 CHUNK = 32 * 1024 * 1024
 _tok = {}
 
