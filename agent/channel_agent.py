@@ -184,6 +184,10 @@ def score_history(tok):
         "winners_100plus_avp": winners,
         "recommended_target_sec": target_sec,
         "viral_trends": research_viral(tok),
+        "active_strategy": (
+            "contradiction_open_loop + 15s_seamless_loop" if avg_avp < 80.0
+            else ("rewatch_easter_egg + silence_drop" if avg_avp < 120.0 else "replicate_winning_formula")
+        ),
     }
     os.makedirs(os.path.dirname(MEMORY_FILE), exist_ok=True)
     with open(MEMORY_FILE, "w") as f:
