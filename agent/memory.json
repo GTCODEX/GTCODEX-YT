@@ -1,0 +1,37 @@
+{
+  "updated_at": "2026-12-12T05:10:14Z",
+  "top_videos": [
+    {
+      "video_id": "e_DF89huN6E",
+      "views": 1248,
+      "avd": 18.0,
+      "avp": 56.56
+    },
+    {
+      "video_id": "s7-OuEBbIto",
+      "views": 1155,
+      "avd": 19.0,
+      "avp": 53.0
+    },
+    {
+      "video_id": "0GNAw6n5S-4",
+      "views": 1137,
+      "avd": 17.0,
+      "avp": 48.5
+    },
+    {
+      "video_id": "VkDgMAuqB2k",
+      "views": 1067,
+      "avd": 13.0,
+      "avp": 36.43
+    },
+    {
+      "video_id": "Zgh4zWI-ew0",
+      "views": 1054,
+      "avd": 19.0,
+      "avp": 53.620000000000005
+    }
+  ],
+  "winners_100plus_avp": [],
+  "recommended_target_sec": 15
+}

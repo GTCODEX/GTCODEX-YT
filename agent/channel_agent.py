@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 SECRETS_DIR = "/home/user/channelops/.secrets"
 IDEATION_FILE = "/home/user/channelops/ideation/new_ideas_2026-12.md"
 LOG_FILE = "/home/user/channelops/agent/agent_log.md"
+MEMORY_FILE = "/home/user/channelops/agent/memory.json"
 
 
 def refresh_token():
@@ -144,10 +145,36 @@ def verify_and_log(obs, actions, act_result):
     print(entry.strip())
 
 
+def score_history(tok):
+    end_d = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    start_d = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
+    ana = yt_get(
+        f"https://youtubeanalytics.googleapis.com/v2/reports?ids=channel==MINE&startDate={start_d}&endDate={end_d}"
+        "&dimensions=video&metrics=views,averageViewDuration,averageViewPercentage&sort=-views&maxResults=15",
+        tok,
+    )
+    rows = ana.get("rows", [])
+    winners = [{"video_id": r[0], "views": int(r[1]), "avd": float(r[2]), "avp": float(r[3])} for r in rows if float(r[3]) >= 100.0]
+    avg_avp = sum(float(r[3]) for r in rows) / max(1, len(rows))
+    target_sec = 15 if avg_avp < 120.0 else 18
+    mem = {
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "top_videos": [{"video_id": r[0], "views": int(r[1]), "avd": float(r[2]), "avp": float(r[3])} for r in rows[:5]],
+        "winners_100plus_avp": winners,
+        "recommended_target_sec": target_sec,
+    }
+    os.makedirs(os.path.dirname(MEMORY_FILE), exist_ok=True)
+    with open(MEMORY_FILE, "w") as f:
+        json.dump(mem, f, indent=2)
+    return mem
+
+
 def main():
     tok = refresh_token()
     obs = observe(tok)
+    mem = score_history(tok)
     actions = plan(obs)
+    actions.append(f"Self-learning target_sec={mem['recommended_target_sec']}s (100%+ AVP winners: {len(mem['winners_100plus_avp'])})")
     act_result = act(obs)
     verify_and_log(obs, actions, act_result)
 
