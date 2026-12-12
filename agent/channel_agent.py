@@ -92,9 +92,9 @@ def act(obs):
     if len(obs["scheduled"]) >= 7:
         return "Queue full (>=7 scheduled for 7/day); no upload needed."
     import subprocess, sys
-    sys.path.insert(0, "/home/user/channelops/render")
-    sys.path.insert(0, "render")
-    sys.path.insert(0, "youtube_api")
+    sys.path.insert(0, os.path.join(BASE_DIR, "render"))
+    sys.path.insert(0, os.path.join(BASE_DIR, "scripts"))
+    sys.path.insert(0, os.path.join(BASE_DIR, "youtube_api"))
     try:
         import render_pip as RP
         import yt_schedule
