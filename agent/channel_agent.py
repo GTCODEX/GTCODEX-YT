@@ -10,10 +10,11 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-SECRETS_DIR = "/home/user/channelops/.secrets"
-IDEATION_FILE = "/home/user/channelops/ideation/new_ideas_2026-12.md"
-LOG_FILE = "/home/user/channelops/agent/agent_log.md"
-MEMORY_FILE = "/home/user/channelops/agent/memory.json"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SECRETS_DIR = os.path.join(BASE_DIR, ".secrets")
+IDEATION_FILE = os.path.join(BASE_DIR, "ideation", "new_ideas_2026-12.md")
+LOG_FILE = os.path.join(BASE_DIR, "agent", "agent_log.md")
+MEMORY_FILE = os.path.join(BASE_DIR, "agent", "memory.json")
 
 
 def refresh_token():
