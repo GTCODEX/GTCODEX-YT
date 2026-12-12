@@ -117,18 +117,23 @@ def act(obs):
     }
     full_vo = " ".join(b["vo"] for b in s["beats"])
     raw, aud, vid = "audio/SH-AUTO_raw.mp3", "audio/SH-AUTO.mp3", "videos/SH-AUTO.mp4"
-    os.makedirs("audio", exist_ok=True)
-    os.makedirs("videos", exist_ok=True)
-    subprocess.run(["edge-tts", "--voice", "en-US-AndrewNeural", "--text", full_vo, "--write-media", raw], check=True)
-    subprocess.run(["ffmpeg", "-y", "-i", raw, "-filter:a", "atempo=1.18", "-b:a", "192k", aud], check=True)
-    RP.render(s)
-    pub_at = (datetime.now(timezone.utc) + timedelta(hours=12)).strftime("%Y-%m-%dT%H:00:00Z")
-    body = {
-        "snippet": {"title": f"{s['title']} #Shorts", "description": f"{s['title']}\n\n#Shorts #PipExplains", "tags": ["Pip Explains", "Shorts"], "categoryId": "28"},
-        "status": {"privacyStatus": "private", "publishAt": pub_at, "selfDeclaredMadeForKids": False},
-    }
-    res = yt_schedule.yt_upload(vid, body, ["snippet", "status"])
-    return f"Uploaded {res.get('id')} scheduled for {pub_at}"
+    try:
+        os.makedirs("audio", exist_ok=True)
+        os.makedirs("videos", exist_ok=True)
+        subprocess.run(["edge-tts", "--voice", "en-US-AndrewNeural", "--text", full_vo, "--write-media", raw], check=True)
+        subprocess.run(["ffmpeg", "-y", "-i", raw, "-filter:a", "atempo=1.18", "-b:a", "192k", aud], check=True)
+        RP.render(s)
+        pub_at = (datetime.now(timezone.utc) + timedelta(hours=12)).strftime("%Y-%m-%dT%H:00:00Z")
+        body = {
+            "snippet": {"title": f"{s['title']} #Shorts", "description": f"{s['title']}\n\n#Shorts #PipExplains", "tags": ["Pip Explains", "Shorts"], "categoryId": "28"},
+            "status": {"privacyStatus": "private", "publishAt": pub_at, "selfDeclaredMadeForKids": False},
+        }
+        res = yt_schedule.yt_upload(vid, body, ["snippet", "status"])
+        return f"Uploaded {res.get('id')} scheduled for {pub_at}"
+
+
+    except Exception as e:
+        return f"Act error: {e}"
 
 
 def verify_and_log(obs, actions, act_result):
