@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T08:59:32Z",
+  "updated_at": "2026-12-12T15:41:36Z",
   "top_videos": [
     {
       "video_id": "e_DF89huN6E",
@@ -36,29 +36,80 @@
   "recommended_target_sec": 15,
   "viral_trends": [
     {
-      "id": "nJ0nFq_EKo4",
-      "title": "Mizo Shocking Expose on Zgod Shakes Gaming Community! \ud83d\ude28 #shorts",
-      "views": 611200
+      "id": "TM6NozRugLg",
+      "title": "Can You Picture the 10th Dimension? AI Explains Higher Dimensions \ud83c\udf0c #shorts",
+      "views": 1185999
     },
     {
-      "id": "-ghLX7GnNJ4",
-      "title": "Mizo Explain About zgod \ud83e\udd14 #shorts #trending #esports #jonathan",
-      "views": 463745
+      "id": "pk3_JIHRE0U",
+      "title": "NEVER Plug Your Monitor Into the Motherboard",
+      "views": 673607
     },
     {
-      "id": "D1kKFsnq4Dg",
-      "title": "Suzy Says Watch These EVIL Endings \ud83d\udc67  #shorts",
-      "views": 305913
+      "id": "AHSTJWEa9IE",
+      "title": "\u0b89\u0b99\u0bcd\u0b95 \u0bb5\u0baf\u0bbf\u0bb1\u0bc1 \u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bbe\u0b95 \u0ba4\u0bbf\u0ba9\u0bae\u0bc1\u0bae\u0bcd \u0baa\u0b9f\u0bc1\u0bb1 \u0b95\u0bb7\u0bcd\u0b9f\u0bae\u0bcd \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe?\ud83e\udd7a | Stomach Digestion Explained in Tamil #shorts",
+      "views": 344709
     },
     {
-      "id": "N1usM5LqJuw",
-      "title": "My Dad Tore Off My Leg \ud83d\ude28 #shorts",
-      "views": 287676
+      "id": "XMg4iUgOum8",
+      "title": "Why Do Billionaires Take a $1 Salary? (Zuckerberg & Steve Jobs Explained)",
+      "views": 269997
     },
     {
-      "id": "B1ecWgjCzuY",
-      "title": "NEVER build a normal barn for a Pegasus \ud83e\udebd\ud83d\udc34 #shorts",
-      "views": 266012
+      "id": "5W5yR6JjZSU",
+      "title": "How do chess titles work? \u265f\ufe0f CM, FM, IM, GM explained #chess #shorts",
+      "views": 138981
+    },
+    {
+      "id": "69T-ybCR0Jk",
+      "title": "Banks Are Auctioning Pledged Gold?! \ud83d\ude31 The Hidden LTV Math Explained! #shorts #goldloan",
+      "views": 134157
+    },
+    {
+      "id": "fAb6pqPdWvs",
+      "title": "Il computer quantistico spiegato semplice #shorts",
+      "views": 94253
+    },
+    {
+      "id": "ZbTqDo2zGIA",
+      "title": "Why Buc-ee's Bans 18-Wheelers",
+      "views": 40939
+    },
+    {
+      "id": "His5Q8ikwE0",
+      "title": "\"I WANT A BURGER HEE HEE\" \ud83c\udf54 AI Michael Jackson Meme Explained #memes #shorts ts",
+      "views": 25746
+    },
+    {
+      "id": "X8fweogV9Fs",
+      "title": "Why ATMs Give Your Card Back First \ud83c\udfe7#shorts #psychology #didyouknow  #animation",
+      "views": 24924
+    },
+    {
+      "id": "J7AiYEPlbdo",
+      "title": "Money Mules Explained in GTA San Andreas",
+      "views": 20124
+    },
+    {
+      "id": "AjkffY4CRlk",
+      "title": "Jio Accenture AI Deal Explained: Is It a Game-Changer for Jio?",
+      "views": 15757
+    },
+    {
+      "id": "42Pghx-tl8c",
+      "title": "Itni badi film, itna sasta AI? | Full video: PJ Explained",
+      "views": 11391
+    },
+    {
+      "id": "I3wnc800O2w",
+      "title": "Shaheedon ki ladai AI se dikha di | Full video: PJ Explained",
+      "views": 9249
+    },
+    {
+      "id": "aMNldbcXMho",
+      "title": "Lil Wayne Collapse Video Is FAKE! AI Deepfake Explained #shorts",
+      "views": 8858
     }
-  ]
+  ],
+  "active_strategy": "contradiction_open_loop + 15s_seamless_loop"
 }

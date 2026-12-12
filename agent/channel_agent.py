@@ -151,7 +151,7 @@ def research_viral(tok):
     q = urllib.parse.quote("why AI OR tech OR money explained #shorts")
     sr = yt_get(
         f"https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDuration=short"
-        f"&order=viewCount&publishedAfter={since}&maxResults=5&q={q}",
+        f"&order=viewCount&publishedAfter={since}&maxResults=15&q={q}",
         tok,
     )
     vids = [it["id"]["videoId"] for it in sr.get("items", []) if it.get("id", {}).get("videoId")]
