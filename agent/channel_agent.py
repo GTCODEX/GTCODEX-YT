@@ -88,8 +88,8 @@ def plan(obs):
 
 
 def act(obs):
-    if len(obs["scheduled"]) >= 4:
-        return "Queue full (>=4 scheduled); no upload needed."
+    if len(obs["scheduled"]) >= 7:
+        return "Queue full (>=7 scheduled for 7/day); no upload needed."
     import subprocess, sys
     sys.path.insert(0, "/home/user/channelops/render")
     sys.path.insert(0, "render")
