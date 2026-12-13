@@ -101,20 +101,55 @@ def act(obs):
     except Exception as e:
         return f"Render/upload modules not available in this runner ({e})."
 
-    s = {
-        "id": "SH-AUTO",
-        "ep": 60,
-        "title": "Why Britain's Power Grid Fears Half-Time",
-        "series": "GRID MATH",
-        "color": ("#FF7300", "#12121A"),
-        "beats": [
-            {"vo": "Britain's power grid literally fears football half-time.", "ost": "HALF-TIME PANIC?!", "kind": "hook"},
-            {"vo": "The second the whistle blows, millions of people turn on electric kettles at the exact same time,", "ost": "MILLIONS OF KETTLES", "kind": "fact"},
-            {"vo": "creating a sudden multi-gigawatt spike called TV pickup.", "ost": "TV PICKUP SPIKE", "kind": "fact"},
-            {"vo": "Engineers have to fire up hydro plants and buy French power in seconds,", "ost": "FRENCH POWER IN 3S", "kind": "fact"},
-            {"vo": "and that's the exact reason why...", "ost": "THE REAL MATH", "kind": "cta"},
-        ],
-    }
+    TOPIC_BANK = [
+        {
+            "id": "SH-AUTO-1", "ep": 60, "title": "Why Some Products Feel More Premium", "series": "TECH MATH",
+            "beats": [
+                {"vo": "Cheap headphones aren't actually lighter by accident.", "ost": "FAKE WEIGHT?!", "kind": "hook"},
+                {"vo": "Companies literally glue hidden metal weights inside remotes and headphones,", "ost": "HIDDEN METAL WEIGHTS", "kind": "fact"},
+                {"vo": "because your brain automatically assumes heavier equals higher quality.", "ost": "HEAVIER = PREMIUM", "kind": "fact"},
+                {"vo": "They even engineer the exact sound a car door makes when it slams,", "ost": "ENGINEERED THUD", "kind": "fact"},
+                {"vo": "and that's the exact reason why...", "ost": "THE REAL TRICK", "kind": "cta"},
+            ],
+        },
+        {
+            "id": "SH-AUTO-2", "ep": 61, "title": "How the Dead Internet Secretly Influences You", "series": "AI MATH",
+            "beats": [
+                {"vo": "Half the comments you read online aren't even human anymore.", "ost": "50% BOTS?!", "kind": "hook"},
+                {"vo": "AI bot farms flood viral posts with fake agreement in seconds,", "ost": "FAKE CONSENSUS", "kind": "fact"},
+                {"vo": "tricking recommendation algorithms into boosting the topic to real people.", "ost": "ALGO HIJACK", "kind": "fact"},
+                {"vo": "Once you see thousands of likes, your brain treats it as social proof,", "ost": "MANUFACTURED PROOF", "kind": "fact"},
+                {"vo": "and that's the exact reason why...", "ost": "THE DEAD INTERNET", "kind": "cta"},
+            ],
+        },
+        {
+            "id": "SH-AUTO-3", "ep": 62, "title": "The Velocity of Money Explained in 15 Seconds", "series": "MONEY MATH",
+            "beats": [
+                {"vo": "Printing trillions of dollars doesn't cause inflation if nobody spends it.", "ost": "PRINTING =/= INFLATION?!", "kind": "hook"},
+                {"vo": "If one twenty-dollar bill changes hands ten times in a week,", "ost": "$20 X 10 HANDS", "kind": "fact"},
+                {"vo": "it creates two hundred dollars of real economic activity.", "ost": "$200 GDP", "kind": "fact"},
+                {"vo": "When that money sits idle in bank reserves, velocity crashes,", "ost": "VELOCITY CRASH", "kind": "fact"},
+                {"vo": "and that's the exact reason why...", "ost": "THE REAL MATH", "kind": "cta"},
+            ],
+        },
+        {
+            "id": "SH-AUTO-4", "ep": 63, "title": "Which Rich Country Is the Most Screwed", "series": "ECONOMICS",
+            "beats": [
+                {"vo": "One of the richest countries on Earth is quietly running out of workers.", "ost": "RICHEST = SCREWED?!", "kind": "hook"},
+                {"vo": "South Korea's birth rate dropped to zero point seven two,", "ost": "0.72 BIRTH RATE", "kind": "fact"},
+                {"vo": "meaning every hundred workers will soon be replaced by just thirty-five.", "ost": "100 -> 35 WORKERS", "kind": "fact"},
+                {"vo": "Fewer workers means fewer taxpayers funding pensions and healthcare,", "ost": "PENSION COLLAPSE", "kind": "fact"},
+                {"vo": "and that's the exact reason why...", "ost": "THE REAL MATH", "kind": "cta"},
+            ],
+        },
+    ]
+    mem_data = json.load(open(MEMORY_FILE)) if os.path.exists(MEMORY_FILE) else {}
+    used = set(mem_data.get("used_topics", []))
+    s = next((t for t in TOPIC_BANK if t["title"] not in used), TOPIC_BANK[len(used) % len(TOPIC_BANK)])
+    used.add(s["title"])
+    mem_data["used_topics"] = sorted(used)
+    with open(MEMORY_FILE, "w") as mf:
+        json.dump(mem_data, mf, indent=2)
     full_vo = " ".join(b["vo"] for b in s["beats"])
     raw, aud, vid = "audio/SH-AUTO_raw.mp3", "audio/SH-AUTO.mp3", "videos/SH-AUTO.mp4"
     try:
