@@ -34,10 +34,10 @@ jobs:
       - name: Run ChannelOps Agent (Observe -> Plan -> Verify)
         run: python3 agent/channel_agent.py
 
-      - name: Commit updated agent_log.md
+      - name: Commit updated agent_log.md and memory.json
         run: |
           git config user.name "ChannelOps Agent"
           git config user.email "agent@pipexplains.local"
-          git add agent/agent_log.md
-          git diff --cached --quiet || git commit -m "chore: update channel_agent log"
+          git add agent/agent_log.md agent/memory.json
+          git diff --cached --quiet || git commit -m "chore: update channel_agent log and memory"
           git push
