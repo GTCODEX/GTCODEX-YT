@@ -157,8 +157,38 @@ def act(obs):
         os.makedirs("videos", exist_ok=True)
         subprocess.run(["edge-tts", "--voice", "en-US-AndrewNeural", "--text", full_vo, "--write-media", raw], check=True)
         subprocess.run(["ffmpeg", "-y", "-i", raw, "-filter:a", "atempo=1.18", "-b:a", "192k", aud], check=True)
-        import stickman_renderer as SR
-        SR.render_stickman_short(aud, vid, s["beats"], full_vo)
+        import numpy as np, re, pip as P, imageio_ffmpeg
+        from PIL import Image, ImageDraw, ImageFont
+        ff = imageio_ffmpeg.get_ffmpeg_exe()
+        fp = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+        f_pill, f_head, f_cap = ImageFont.truetype(fp, 38), ImageFont.truetype(fp, 68), ImageFont.truetype(fp, 56)
+        probe = subprocess.run([ff, "-i", aud], capture_output=True, text=True)
+        m = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", probe.stderr)
+        dur = int(m.group(1))*3600 + int(m.group(2))*60 + float(m.group(3)) if m else 15.0
+        FPS, W, H = 18, 1080, 1920
+        total_frames = max(1, int(dur * FPS))
+        words = full_vo.split()
+        chunks = [" ".join(words[i:i+3]).upper() for i in range(0, len(words), 3)]
+        cmd = [ff, "-y", "-f", "rawvideo", "-vcodec", "rawvideo", "-s", f"{W}x{H}", "-pix_fmt", "rgb24", "-r", str(FPS), "-i", "-", "-i", aud, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", vid]
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        poses = list(P.POSES.keys())
+        for fi in range(total_frames):
+            prog = fi / total_frames
+            frame = Image.new("RGB", (W, H), (18, 18, 26))
+            d = ImageDraw.Draw(frame)
+            d.rounded_rectangle([(W//2 - 210, 90), (W//2 + 210, 156)], radius=33, fill=(255, 115, 0))
+            d.text((W//2, 123), "PIP EXPLAINS", font=f_pill, fill=(255, 255, 255), anchor="mm")
+            b_idx = min(len(s["beats"]) - 1, int(prog * len(s["beats"])))
+            d.text((W//2, 310), s["beats"][b_idx]["ost"], font=f_head, fill=(255, 115, 0), anchor="mm")
+            pip_img, _ = P.draw_pip(640, st={"pose": P.POSES[poses[(fi // 30) % len(poses)]], "mouth": 0.4 + 0.4 * abs(np.sin(fi * 0.6)), "t": fi / FPS})
+            frame.paste(pip_img, ((W - pip_img.width)//2, 560), pip_img)
+            cap = chunks[min(len(chunks) - 1, int(prog * len(chunks)))]
+            d.text((W//2 + 4, 1524), cap, font=f_cap, fill=(0, 0, 0), anchor="mm")
+            d.text((W//2, 1520), cap, font=f_cap, fill=(255, 255, 255), anchor="mm")
+            d.rectangle([(0, H - 12), (int(W * prog), H)], fill=(255, 115, 0))
+            proc.stdin.write(frame.tobytes())
+        proc.stdin.close()
+        proc.wait()
         pub_at = (datetime.now(timezone.utc) + timedelta(hours=12)).strftime("%Y-%m-%dT%H:00:00Z")
         body = {
             "snippet": {"title": f"{s['title']} #Shorts", "description": f"{s['title']}\n\n#Shorts #PipExplains", "tags": ["Pip Explains", "Shorts"], "categoryId": "28"},
