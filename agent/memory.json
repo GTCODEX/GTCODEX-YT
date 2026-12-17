@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T15:41:36Z",
+  "updated_at": "2026-12-17T07:33:27Z",
   "top_videos": [
     {
       "video_id": "e_DF89huN6E",
@@ -8,108 +8,124 @@
       "avp": 56.56
     },
     {
+      "video_id": "CG50NGkhxNM",
+      "views": 1189,
+      "avd": 10.0,
+      "avp": 55.03
+    },
+    {
       "video_id": "s7-OuEBbIto",
-      "views": 1155,
+      "views": 1160,
       "avd": 19.0,
-      "avp": 53.0
+      "avp": 53.09
     },
     {
       "video_id": "0GNAw6n5S-4",
-      "views": 1137,
+      "views": 1138,
       "avd": 17.0,
-      "avp": 48.5
+      "avp": 48.48
     },
     {
-      "video_id": "VkDgMAuqB2k",
-      "views": 1067,
-      "avd": 13.0,
-      "avp": 36.43
-    },
-    {
-      "video_id": "Zgh4zWI-ew0",
-      "views": 1054,
-      "avd": 19.0,
-      "avp": 53.620000000000005
+      "video_id": "mEVCc1iH9FQ",
+      "views": 1115,
+      "avd": 16.0,
+      "avp": 100.37
     }
   ],
-  "winners_100plus_avp": [],
+  "winners_100plus_avp": [
+    {
+      "video_id": "mEVCc1iH9FQ",
+      "views": 1115,
+      "avd": 16.0,
+      "avp": 100.37
+    }
+  ],
   "recommended_target_sec": 15,
   "viral_trends": [
     {
-      "id": "TM6NozRugLg",
-      "title": "Can You Picture the 10th Dimension? AI Explains Higher Dimensions \ud83c\udf0c #shorts",
-      "views": 1185999
+      "id": "L3mNyTRIe28",
+      "title": "Infinity Vision Explained: Marvel's Answer to Losing IMAX #avengers #infinityvision #doomsday",
+      "views": 884001
     },
     {
-      "id": "pk3_JIHRE0U",
-      "title": "NEVER Plug Your Monitor Into the Motherboard",
-      "views": 673607
-    },
-    {
-      "id": "AHSTJWEa9IE",
-      "title": "\u0b89\u0b99\u0bcd\u0b95 \u0bb5\u0baf\u0bbf\u0bb1\u0bc1 \u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bbe\u0b95 \u0ba4\u0bbf\u0ba9\u0bae\u0bc1\u0bae\u0bcd \u0baa\u0b9f\u0bc1\u0bb1 \u0b95\u0bb7\u0bcd\u0b9f\u0bae\u0bcd \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe?\ud83e\udd7a | Stomach Digestion Explained in Tamil #shorts",
-      "views": 344709
-    },
-    {
-      "id": "XMg4iUgOum8",
-      "title": "Why Do Billionaires Take a $1 Salary? (Zuckerberg & Steve Jobs Explained)",
-      "views": 269997
-    },
-    {
-      "id": "5W5yR6JjZSU",
-      "title": "How do chess titles work? \u265f\ufe0f CM, FM, IM, GM explained #chess #shorts",
-      "views": 138981
-    },
-    {
-      "id": "69T-ybCR0Jk",
-      "title": "Banks Are Auctioning Pledged Gold?! \ud83d\ude31 The Hidden LTV Math Explained! #shorts #goldloan",
-      "views": 134157
-    },
-    {
-      "id": "fAb6pqPdWvs",
-      "title": "Il computer quantistico spiegato semplice #shorts",
-      "views": 94253
-    },
-    {
-      "id": "ZbTqDo2zGIA",
-      "title": "Why Buc-ee's Bans 18-Wheelers",
-      "views": 40939
+      "id": "EwjlJv4uZQ4",
+      "title": "\u0c2a\u0c4d\u0c30\u0c2a\u0c02\u0c1a\u0c02 \u0c2e\u0c4a\u0c24\u0c4d\u0c24\u0c02 \u0c05\u0c2a\u0c4d\u0c2a\u0c41\u0c32\u0c4b \u0c09\u0c02\u0c1f\u0c47 \u0c21\u0c2c\u0c4d\u0c2c\u0c41 \u0c07\u0c1a\u0c4d\u0c1a\u0c3f\u0c02\u0c26\u0c3f \u0c0e\u0c35\u0c30\u0c41? \ud83d\ude31 World Debt Trap Explained #telugu #shorts",
+      "views": 533916
     },
     {
       "id": "His5Q8ikwE0",
       "title": "\"I WANT A BURGER HEE HEE\" \ud83c\udf54 AI Michael Jackson Meme Explained #memes #shorts ts",
-      "views": 25746
+      "views": 30558
     },
     {
-      "id": "X8fweogV9Fs",
-      "title": "Why ATMs Give Your Card Back First \ud83c\udfe7#shorts #psychology #didyouknow  #animation",
-      "views": 24924
+      "id": "MSH13kCpsIs",
+      "title": "The Everhalls: The Strange AI Film Explained!",
+      "views": 16626
     },
     {
-      "id": "J7AiYEPlbdo",
-      "title": "Money Mules Explained in GTA San Andreas",
-      "views": 20124
+      "id": "-CewCmp3rKE",
+      "title": "\ud83d\udd25 7 Years Question Paper Analysis with ChatGPT \ud83e\udd2f | AI Study Trick for Students #shorts",
+      "views": 10875
     },
     {
-      "id": "AjkffY4CRlk",
-      "title": "Jio Accenture AI Deal Explained: Is It a Game-Changer for Jio?",
-      "views": 15757
+      "id": "YDMU-zGMgQE",
+      "title": "What Is RAG in AI? Explained with a Real-World Example! \ud83e\udd16 #shorts",
+      "views": 9073
     },
     {
-      "id": "42Pghx-tl8c",
-      "title": "Itni badi film, itna sasta AI? | Full video: PJ Explained",
-      "views": 11391
+      "id": "AXaZL9cnxQE",
+      "title": "\ud83d\udee1\ufe0f New DRDO Chairman Dr. Jagannath Naik, MIRV Tech & DRDO Explained \ud83d\ude80\ud83c\uddee\ud83c\uddf3 | UPSC Current Affairs",
+      "views": 5694
     },
     {
-      "id": "I3wnc800O2w",
-      "title": "Shaheedon ki ladai AI se dikha di | Full video: PJ Explained",
-      "views": 9249
+      "id": "8r-JanBbhJ4",
+      "title": "How Flop Movies Make Money! \ud83d\ude31 | Sikandar Movie Business Explained",
+      "views": 4533
     },
     {
-      "id": "aMNldbcXMho",
-      "title": "Lil Wayne Collapse Video Is FAKE! AI Deepfake Explained #shorts",
-      "views": 8858
+      "id": "bB2QVdoQoLU",
+      "title": "AWS AI Practitioner Exam Question 2: Overfitting Explained",
+      "views": 4273
+    },
+    {
+      "id": "4uBQT1IPzP8",
+      "title": "counterfeit money explained using minecraft #shorts",
+      "views": 4228
+    },
+    {
+      "id": "htaSi5Vsjds",
+      "title": "Airplane mode, does it work ? \u2708\ufe0f #explained #science #education #animation #experiment #ai",
+      "views": 3503
+    },
+    {
+      "id": "Fk-vaiR1SZg",
+      "title": "Why rich gets richer ? Explained by a chicken #mindset #money #shorts",
+      "views": 3397
+    },
+    {
+      "id": "Gqi-r-F_ouk",
+      "title": "What Is Neuralese? Microsoft's AI Warning Explained #shorts",
+      "views": 3298
+    },
+    {
+      "id": "EtPA_H18PCo",
+      "title": "Anthropic's $900 BILLION Compute Bet Explained \ud83d\udcb0\u26a1 #AI #Anthropic #Shorts",
+      "views": 3191
+    },
+    {
+      "id": "l8ZsthIfRrU",
+      "title": "Why Loading Bars Always Freeze at 99% #shorts",
+      "views": 3139
     }
   ],
-  "active_strategy": "contradiction_open_loop + 15s_seamless_loop"
+  "active_strategy": "contradiction_open_loop + 15s_seamless_loop",
+  "visual_rules": [
+    "0-1s bold visual hook (2-3 word curiosity title + focal number)",
+    "uncluttered center stage with thick-outlined 2D graphics",
+    "1.5-2s micro-movement / pose or board state change",
+    "high-contrast karaoke captions in lower-center safe zone"
+  ],
+  "used_topics": [
+    "Why Some Products Feel More Premium"
+  ]
 }
