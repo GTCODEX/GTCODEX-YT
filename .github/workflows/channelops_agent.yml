@@ -40,4 +40,5 @@ jobs:
           git config user.email "agent@pipexplains.local"
           git add agent/agent_log.md agent/memory.json
           git diff --cached --quiet || git commit -m "chore: update channel_agent log and memory"
+          git pull --rebase origin main || true
           git push
